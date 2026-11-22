@@ -442,15 +442,24 @@ class MainActivity : AppCompatActivity() {
             })
         oaListDlStringRequest.retryPolicy = DefaultRetryPolicy(20000, 1, 1.0f)
 
-        val nearestAirport = findNearestAirport(File(this.filesDir, "airports_min.csv"), lat.toDouble(), lon.toDouble())
+        val nearestAirport = findNearestAirport(
+            File(this.filesDir, "airports_min.csv"),
+            lat.toDouble(),
+            lon.toDouble()
+        )
         val airportWeatherUrl = getString(R.string.__metarf_api_url, nearestAirport?.icao)
-        val awStringRequest = StringRequest(airportWeatherUrl, {awResponse ->
+        val awStringRequest = StringRequest(airportWeatherUrl, { awResponse ->
             val awJson = JSONObject(awResponse)
-            val awIata = nearestAirport?.iata
-            val airportFragment =
+            val awIata = nearestAirport?.iata.toString()
+            val awName =
+                if (getString(R.string.lang) == "ru") awJson.getString("name") else nearestAirport?.englishName.toString()
+            val awRawMetar = awJson.getJSONObject("metar").optString("raw", "NULL")
+            val awRawTaf = awJson.getJSONObject("metar").optString("raw", "NULL")
+            lastAirportData = NearbyAirportWeather(awIata, awName, awRawMetar, awRawTaf)
+            nearbyAirportForecastFragment =
                 supportFragmentManager.findFragmentByTag("f2") as? NearbyAirportForecastFragment
-            TODO("Works were not completed yet")
-            //airportFragment?.updateData(awIata, units)
+            lastAirportWeather = parseWeatherTokens(lastAirportData?.metarData?.substringBefore(" RMK")?.split(" "))
+            nearbyAirportForecastFragment?.updateData(lastAirportData, parseWeatherTokens(lastAirportData?.metarData?.substringBefore(" RMK")?.split(" ")), units)
         }, { _ ->
             errorCount++
         })
@@ -462,7 +471,10 @@ class MainActivity : AppCompatActivity() {
         requestQueue.add(uviStringRequest)
         requestQueue.add(aqiStringRequest)
         requestQueue.add(dailyStringRequest)
-        if (!ensureAirportsList()) requestQueue.add(oaListDlStringRequest)
+        if (!ensureAirportsList()) {
+            requestQueue.add(oaListDlStringRequest)
+            requestQueue.add(awStringRequest)
+        } else requestQueue.add(awStringRequest)
 
         if (errorCount > 0) {
             forecastFragment?.changeProgressBarVisibility(View.GONE)
