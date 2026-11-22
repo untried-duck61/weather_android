@@ -9,13 +9,13 @@ import ru.untriedduck.weatherforecast.databinding.FragmentNearbyAirportForecastB
 import kotlin.math.roundToInt
 
 class NearbyAirportForecastFragment : Fragment() {
-    private var _binding : FragmentNearbyAirportForecastBinding? = null
+    private var _binding: FragmentNearbyAirportForecastBinding? = null
     val binding get() = _binding!!
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
-    ): View? {
+    ): View {
         _binding = FragmentNearbyAirportForecastBinding.inflate(inflater, container, false)
         return binding.root
     }
