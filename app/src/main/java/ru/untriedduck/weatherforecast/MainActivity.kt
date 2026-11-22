@@ -287,13 +287,15 @@ class MainActivity : AppCompatActivity() {
             val sunset = sys.getLong("sunset")
             val name = root.getString("name")
 
+            val visibility = (root.getInt("visibility") / 1000.0 * 10).roundToInt() / 10.0
+
             binding.collapsingToolbarLayout.title =
                 getString(R.string.tv_country_text, name, country)
 
             forecastFragment?.displayWeather(
                 temp, units, desc, feelsLike, tempMin, tempMax,
                 humidity, dewPoint, totalPressure, seaPressure, grndPressure,
-                windDegree, windSpeed, windGust, sunrise, sunset, weatherId, icon
+                windDegree, windSpeed, windGust, sunrise, sunset, weatherId, icon, visibility
             )
 
         }, { _ ->
