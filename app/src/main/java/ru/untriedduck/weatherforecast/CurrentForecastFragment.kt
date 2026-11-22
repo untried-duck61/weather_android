@@ -49,7 +49,8 @@ class CurrentForecastFragment : Fragment() {
         sunrise: Long,
         sunset: Long,
         weatherId: Int,
-        icon: String
+        icon: String,
+        visibility: Double
     ) {
         _binding?.apply {
             tvTemp.text =
@@ -98,16 +99,6 @@ class CurrentForecastFragment : Fragment() {
 
             sunDayChart.setData(sunrise, sunset, System.currentTimeMillis() / 1000)
 
-        val iconResId = WeatherConditionDrawable.getIconById(weatherId, icon)
-        if (iconResId != 0) {
-            imgCondition.setImageDrawable(
-                ResourcesCompat.getDrawable(
-                    requireContext().resources,
-                    iconResId,
-                    null
-                )
-            )
-        }
             val iconResId = WeatherConditionDrawable.getIconById(weatherId, icon)
             if (iconResId != 0) {
                 imgCondition.setImageDrawable(
@@ -118,6 +109,9 @@ class CurrentForecastFragment : Fragment() {
                     )
                 )
             }
+
+            tvVisibilityValue.text = getString(R.string.visibility_text_format, java.text.DecimalFormat("#.#").format(visibility))
+            tvVisibilityDesc.text = getVisibilityDesc(visibility)
         }
 
     }
@@ -249,6 +243,17 @@ class CurrentForecastFragment : Fragment() {
     fun changeUpdateStatus(status: Int) {
         _binding?.apply {
             tvUpdateStatus.text = getString(status)
+        }
+    }
+
+    fun getVisibilityDesc(visibility: Double): String {
+        return when {
+            visibility < 0.5 -> getString(R.string.visibility_val_very_bad)
+            visibility in 0.5..0.9 -> getString(R.string.visibility_val_bad)
+            visibility in 1.0..3.9 -> getString(R.string.visibility_val_moderate)
+            visibility in 4.0..9.9 -> getString(R.string.visibility_val_good)
+            visibility >= 10.0 -> getString(R.string.visibility_val_very_good)
+            else -> getString(R.string.unknown)
         }
     }
 }
