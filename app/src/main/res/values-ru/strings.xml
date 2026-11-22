@@ -136,8 +136,16 @@
     <string name="btn_read_article_text">Перейти</string>
     <string name="card_warning_first_time_text">Если вы впервые сталкиваетесь с ключом API, советуем вам прочитать статью здесь:</string>
     <string name="airport_last_updated_placeholder">Обновлено в: --:--</string>
-    <string name="airport_name_placeholder">--- неизвестно</string>
+
     <string name="bottom_nav_airport_menuitem">Ближайший аэропорт</string>
+    <string name="visibility_card_title">Видимость</string>
+    <string name="visibility_text_placeholder">-- км</string>
+    <string name="visibility_text_format">%1$s км</string>
+    <string name="visibility_val_very_bad">Очень плохая видимость</string>
+    <string name="visibility_val_bad">Плохая видимость</string>
+    <string name="visibility_val_moderate">Средняя видимость</string>
+    <string name="visibility_val_good">Хорошая видимость</string>
+    <string name="visibility_val_very_good">Отличная видимость</string>
 
 
 </resources>

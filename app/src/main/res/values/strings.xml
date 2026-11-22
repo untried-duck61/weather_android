@@ -168,8 +168,16 @@
     <!-- TODO: Remove or change this placeholder text -->
 
     <string name="airport_last_updated_placeholder">Last updated at: --:--</string>
-    <string name="airport_name_placeholder">--- unknown</string>
+    <string name="airport_name_placeholder" translatable="false">---</string>
     <string name="bottom_nav_airport_menuitem">Nearby Airport</string>
     <string name="__metarf_api_url" translatable="false">https://metartaf.ru/api/v1/stations/%1$s/latest?format=json</string>
+    <string name="visibility_card_title">Visibility</string>
+    <string name="visibility_text_placeholder">-- km</string>
+    <string name="visibility_text_format">%1$s km</string>
+    <string name="visibility_val_very_bad">Very bad visibility</string>
+    <string name="visibility_val_bad">Bad visibility</string>
+    <string name="visibility_val_moderate">Moderate visibility</string>
+    <string name="visibility_val_good">Good visibility</string>
+    <string name="visibility_val_very_good">Excellent visibility</string>
 
 </resources>
