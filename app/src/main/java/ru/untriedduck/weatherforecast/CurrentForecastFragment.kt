@@ -52,47 +52,51 @@ class CurrentForecastFragment : Fragment() {
         icon: String
     ) {
         _binding?.apply {
-        tvTemp.text =
-            getString(R.string.temp, temp, if (units == "imperial") "F" else "C")
+            tvTemp.text =
+                getString(R.string.temp, temp, if (units == "imperial") "F" else "C")
 
-        tvDesc.text = getString(R.string.tv_desc_text, desc)
+            tvDesc.text = getString(R.string.tv_desc_text, desc)
 
-        tvFeelsLike.text = getString(
-            R.string.feels_like_text,
-            feelsLike,
-            if (units == "imperial") "F" else "C"
-        )
-        tvTempMin.text =
-            getString(R.string.temp, tempMin, if (units == "imperial") "F" else "C")
-        tvTempMax.text =
-            getString(R.string.temp, tempMax, if (units == "imperial") "F" else "C")
+            tvFeelsLike.text = getString(
+                R.string.feels_like_text,
+                feelsLike,
+                if (units == "imperial") "F" else "C"
+            )
+            tvTempMin.text =
+                getString(R.string.temp, tempMin, if (units == "imperial") "F" else "C")
+            tvTempMax.text =
+                getString(R.string.temp, tempMax, if (units == "imperial") "F" else "C")
 
-        tvHumid.text = getString(R.string.humidity_text, humidity)
-        tvDewPoint.text = getString(
-            R.string.dew_point_format,
-            dewPoint.toString(),
-            if (units == "imperial") "F" else "C"
-        )
+            tvHumid.text = getString(R.string.humidity_text, humidity)
+            tvDewPoint.text = getString(
+                R.string.dew_point_format,
+                dewPoint.toString(),
+                if (units == "imperial") "F" else "C"
+            )
 
-        barometerTotal.currentPressure = totalPressure
-        barometerSea.currentPressure = seaPressure
-        barometerGround.currentPressure = grndPressure
+            barometerTotal.currentPressure = totalPressure
+            barometerSea.currentPressure = seaPressure
+            barometerGround.currentPressure = grndPressure
 
-        ivWindDirectionArrow.rotation = (windDegree + 180) % 360
-        tvWindDirectionName.text =
-            getString(WindDirection.fromDegrees(windDegree).resId)
-        tvWindSpeed.text = getString(
-            R.string.wind_card_wind_speed_format,
-            windSpeed,
-            if (units == "imperial") getString(R.string.wind_speed_units_miles_h) else getString(R.string.wind_speed_units_meters_sec)
-        )
-        tvWindGust.text = getString(
-            R.string.wind_card_wind_gust_format,
-            windGust,
-            if (units == "imperial") getString(R.string.wind_speed_units_miles_h) else getString(R.string.wind_speed_units_meters_sec)
-        )
+            ivWindDirectionArrow.rotation = (windDegree + 180) % 360
+            tvWindDirectionName.text =
+                getString(WindDirection.fromDegrees(windDegree).resId)
+            tvWindSpeed.text = getString(
+                R.string.wind_card_wind_speed_format,
+                windSpeed,
+                if (units == "imperial") getString(R.string.wind_speed_units_miles_h) else getString(
+                    R.string.wind_speed_units_meters_sec
+                )
+            )
+            tvWindGust.text = getString(
+                R.string.wind_card_wind_gust_format,
+                windGust,
+                if (units == "imperial") getString(R.string.wind_speed_units_miles_h) else getString(
+                    R.string.wind_speed_units_meters_sec
+                )
+            )
 
-        sunDayChart.setData(sunrise, sunset, System.currentTimeMillis() / 1000)
+            sunDayChart.setData(sunrise, sunset, System.currentTimeMillis() / 1000)
 
         val iconResId = WeatherConditionDrawable.getIconById(weatherId, icon)
         if (iconResId != 0) {
@@ -104,19 +108,29 @@ class CurrentForecastFragment : Fragment() {
                 )
             )
         }
+            val iconResId = WeatherConditionDrawable.getIconById(weatherId, icon)
+            if (iconResId != 0) {
+                imgCondition.setImageDrawable(
+                    ResourcesCompat.getDrawable(
+                        requireContext().resources,
+                        iconResId,
+                        null
+                    )
+                )
+            }
         }
 
     }
 
     fun displayUvi(uviValue: Int) {
         _binding?.apply {
-        tvUviNumber.text = uviValue.toString()
-        tvUviDesc.text = getUviDesc(uviValue)
-        tvUviAdvice.text = getUviAdvice(uviValue)
+            tvUviNumber.text = uviValue.toString()
+            tvUviDesc.text = getUviDesc(uviValue)
+            tvUviAdvice.text = getUviAdvice(uviValue)
         }
     }
 
-    fun getUviDesc(uviVal: Int) : String {
+    fun getUviDesc(uviVal: Int): String {
         return when {
             uviVal < 0 -> getString(R.string.unknown)
             uviVal in 0..2 -> getString(R.string.uvi_val_low)
@@ -126,7 +140,7 @@ class CurrentForecastFragment : Fragment() {
         }
     }
 
-    fun getUviAdvice(uviVal: Int) : String {
+    fun getUviAdvice(uviVal: Int): String {
         return when {
             uviVal < 0 -> getString(R.string.unknown)
             uviVal in 0..2 -> getString(R.string.uvi_adv_ok)
@@ -148,36 +162,52 @@ class CurrentForecastFragment : Fragment() {
         aqiNH3: String
     ) {
         _binding?.apply {
-        tvAqiNumber.text = aqiVal.toString()
-        tvAqiDesc.text = getAqiDesc(aqiVal)
-        pbAqiVal.progress = aqiVal
+            tvAqiNumber.text = aqiVal.toString()
+            tvAqiDesc.text = getAqiDesc(aqiVal)
+            pbAqiVal.progress = aqiVal
 
-        val (progressRes, trackRes) = getAqiColorRes(aqiVal)
-        val progressColor = ContextCompat.getColor(requireContext(), progressRes)
-        val trackColor = ContextCompat.getColor(requireContext(), trackRes)
-        pbAqiVal.setIndicatorColor(progressColor)
-        pbAqiVal.trackColor = trackColor
+            val (progressRes, trackRes) = getAqiColorRes(aqiVal)
+            val progressColor = ContextCompat.getColor(requireContext(), progressRes)
+            val trackColor = ContextCompat.getColor(requireContext(), trackRes)
+            pbAqiVal.setIndicatorColor(progressColor)
+            pbAqiVal.trackColor = trackColor
 
-        tvCOval.text = getString(R.string.aqi_val_format,
-            getString(R.string.co_gas), aqiCO)
-        tvNOval.text = getString(R.string.aqi_val_format,
-            getString(R.string.no_gas), aqiNO)
-        tvNO2val.text = getString(R.string.aqi_val_format,
-            getString(R.string.no2_gas), aqiNO2)
-        tvO3val.text = getString(R.string.aqi_val_format,
-            getString(R.string.o3_gas), aqiO3)
-        tvSO2val.text = getString(R.string.aqi_val_format,
-            getString(R.string.so2_gas), aqiSO2)
-        tvPM25val.text = getString(R.string.aqi_val_format,
-            getString(R.string.pm25_gas), aqiPMf2t5)
-        tvPM10val.text = getString(R.string.aqi_val_format,
-            getString(R.string.pm10_gas), aqiPM10)
-        tvNH3val.text = getString(R.string.aqi_val_format,
-            getString(R.string.nh3_gas), aqiNH3)
+            tvCOval.text = getString(
+                R.string.aqi_val_format,
+                getString(R.string.co_gas), aqiCO
+            )
+            tvNOval.text = getString(
+                R.string.aqi_val_format,
+                getString(R.string.no_gas), aqiNO
+            )
+            tvNO2val.text = getString(
+                R.string.aqi_val_format,
+                getString(R.string.no2_gas), aqiNO2
+            )
+            tvO3val.text = getString(
+                R.string.aqi_val_format,
+                getString(R.string.o3_gas), aqiO3
+            )
+            tvSO2val.text = getString(
+                R.string.aqi_val_format,
+                getString(R.string.so2_gas), aqiSO2
+            )
+            tvPM25val.text = getString(
+                R.string.aqi_val_format,
+                getString(R.string.pm25_gas), aqiPMf2t5
+            )
+            tvPM10val.text = getString(
+                R.string.aqi_val_format,
+                getString(R.string.pm10_gas), aqiPM10
+            )
+            tvNH3val.text = getString(
+                R.string.aqi_val_format,
+                getString(R.string.nh3_gas), aqiNH3
+            )
         }
     }
 
-    fun getAqiDesc(aqiVal: Int) : String {
+    fun getAqiDesc(aqiVal: Int): String {
         return when {
             aqiVal < 0 -> getString(R.string.unknown)
             aqiVal in 0..50 -> getString(R.string.aqi_val_good)
@@ -195,9 +225,17 @@ class CurrentForecastFragment : Fragment() {
             aqi < 0 -> Pair(R.color.aqi_invalid_progress, R.color.aqi_invalid_track)
             aqi in 0..50 -> Pair(R.color.aqi_good_progress, R.color.aqi_good_track)
             aqi in 51..100 -> Pair(R.color.aqi_moderate_progress, R.color.aqi_moderate_track)
-            aqi in 101..150 -> Pair(R.color.aqi_unhealthy_sensitive_progress, R.color.aqi_unhealthy_sensitive_track)
+            aqi in 101..150 -> Pair(
+                R.color.aqi_unhealthy_sensitive_progress,
+                R.color.aqi_unhealthy_sensitive_track
+            )
+
             aqi in 151..200 -> Pair(R.color.aqi_unhealthy_progress, R.color.aqi_unhealthy_track)
-            aqi in 201..300 -> Pair(R.color.aqi_very_unhealthy_progress, R.color.aqi_very_unhealthy_track)
+            aqi in 201..300 -> Pair(
+                R.color.aqi_very_unhealthy_progress,
+                R.color.aqi_very_unhealthy_track
+            )
+
             else -> Pair(R.color.aqi_hazardous_progress, R.color.aqi_hazardous_track)
         }
     }
