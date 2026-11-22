@@ -616,3 +616,18 @@ data class Airport(
     val distanceKm: Float
 )
 
+data class NearbyAirportWeather(
+    val iata: String,
+    val name: String,
+    val metarData: String,
+    val tafData: String
+)
+
+
+data class AirportWeatherParsed(
+    /*val windDegree: String,
+    val windSpeed: Int,*/
+    val temp: Int,
+    val visibility: Double
+)
+
