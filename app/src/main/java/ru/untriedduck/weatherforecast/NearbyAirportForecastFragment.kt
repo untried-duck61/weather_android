@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import ru.untriedduck.weatherforecast.databinding.FragmentNearbyAirportForecastBinding
+import kotlin.math.roundToInt
 
 class NearbyAirportForecastFragment : Fragment() {
     private var _binding : FragmentNearbyAirportForecastBinding? = null
@@ -22,5 +23,63 @@ class NearbyAirportForecastFragment : Fragment() {
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        val mainAct = activity as? MainActivity
+        if (mainAct?.lastAirportData != null) {
+            val lastAirportData = mainAct.lastAirportData
+            _binding?.tvAirportName?.text = lastAirportData?.iata
+            _binding?.tvAirportFullName?.text = lastAirportData?.name
+        }
+        val weather = mainAct?.lastAirportWeather
+        if (weather != null && mainAct.lastAirportData != null) {
+            _binding?.tvAirportTemp?.text = getString(
+                R.string.temp,
+                if (mainAct.units == "imperial") (weather.temp.times(
+                    1.8
+                ).plus(32)).roundToInt().toString() else weather.temp.toString(),
+                if (mainAct.units == "imperial") "F" else "C"
+            )
+            _binding?.tvAirportVisibilityValue?.text = getString(
+                R.string.visibility_text_format,
+                java.text.DecimalFormat("#.#").format(weather.visibility)
+            )
+            _binding?.tvAirportVisibilityDesc?.text = getVisibilityDesc(weather.visibility)
+        }
+    }
+
+    fun updateData(data: NearbyAirportWeather?, parsedData: AirportWeatherParsed?, units: String) {
+        _binding?.apply {
+            tvAirportName.text = data?.iata
+            tvAirportFullName.text = data?.name
+            tvAirportTemp.text = getString(
+                R.string.temp,
+                if (units == "imperial") (parsedData?.temp?.times(
+                    1.8
+                )?.plus(32))?.roundToInt().toString() else parsedData?.temp.toString(),
+                if (units == "imperial") "F" else "C"
+            )
+            tvAirportVisibilityValue.text = getString(
+                R.string.visibility_text_format,
+                java.text.DecimalFormat("#.#").format(parsedData?.visibility)
+            )
+            tvAirportVisibilityDesc.text = getVisibilityDesc(parsedData?.visibility)
+        }
+    }
+
+    fun getVisibilityDesc(visibility: Double?): String {
+        return if (visibility != null) {
+            when {
+                visibility < 0.5 -> getString(R.string.visibility_val_very_bad)
+                visibility in 0.5..0.9 -> getString(R.string.visibility_val_bad)
+                visibility in 1.0..3.9 -> getString(R.string.visibility_val_moderate)
+                visibility in 4.0..9.9 -> getString(R.string.visibility_val_good)
+                visibility >= 10.0 -> getString(R.string.visibility_val_very_good)
+                else -> getString(R.string.unknown)
+            }
+        } else getString(R.string.unknown)
     }
 }
