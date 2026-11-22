@@ -66,7 +66,9 @@ class MainActivity : AppCompatActivity() {
     var units: String = "metric"
 
     var forecastFragment: CurrentForecastFragment? = null
-
+    var nearbyAirportForecastFragment: NearbyAirportForecastFragment? = null
+    var lastAirportData: NearbyAirportWeather? = null
+    var lastAirportWeather: AirportWeatherParsed? = null
     private suspend fun ActivityResultLauncher<String>.launchSuspend(permission: String): Boolean =
         suspendCancellableCoroutine { continuation ->
             permissionContinuation = continuation
