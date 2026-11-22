@@ -425,14 +425,14 @@ class MainActivity : AppCompatActivity() {
                         oaDlResponse.lineSequence().drop(1).forEach { line ->
                             val parts = line.split(regex)
                             if (parts.size < 12) return@forEach
-                            val icao_code = parts[12].trim('"')
-                            val iata_code = parts[13].trim('"')
+                            val icaoCode = parts[12].trim('"')
+                            val iataCode = parts[13].trim('"')
                             val name = parts[3].trim('"').replace(";", ",")
                             val lat = parts[4].trim('"')
                             val lon = parts[5].trim('"')
                             val scheduled = parts[11].trim('"')
-                            if (icao_code.length == 4 && scheduled == "yes" && lat.isNotEmpty() && lon.isNotEmpty()) {
-                                writer.write("$icao_code;$iata_code;$name;$lat;$lon\n")
+                            if (icaoCode.length == 4 && scheduled == "yes" && lat.isNotEmpty() && lon.isNotEmpty()) {
+                                writer.write("$icaoCode;$iataCode;$name;$lat;$lon\n")
                             }
                         }
                     }
