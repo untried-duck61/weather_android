@@ -277,9 +277,9 @@ class MainActivity : AppCompatActivity() {
             val grndPressure = main.getString("grnd_level").toFloat()
 
             val wind = root.getJSONObject("wind")
-            val windSpeed = wind.getString("speed").toFloat().roundToInt().toString()
+            val windSpeed = wind.optString("speed", "0").toFloat().roundToInt().toString()
             val windDegree = wind.getString("deg").toFloat()
-            val windGust = wind.getString("gust").toFloat().roundToInt().toString()
+            val windGust = wind.optString("gust", "0").toFloat().roundToInt().toString()
 
             val sys = root.getJSONObject("sys")
             val country = sys.getString("country")
