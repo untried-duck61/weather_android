@@ -141,6 +141,7 @@ class MainActivity : AppCompatActivity() {
                     1 -> {
                         binding.bottomNav.selectedItemId = R.id.action_hourly
                     }
+
                     2 -> {
                         binding.bottomNav.selectedItemId = R.id.action_airport
                     }
