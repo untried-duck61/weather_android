@@ -15,7 +15,7 @@ static def getBuildDate() {
 def getCommitCount() {
     try {
         def process = "git rev-list --count HEAD".execute(null, project.rootDir)
-        process.waitFor() // Ждем, пока Git посчитает коммиты
+        process.waitFor()
 
         if (process.exitValue() == 0) {
             return process.text.trim().toInteger()
@@ -54,11 +54,12 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_11
-        targetCompatibility JavaVersion.VERSION_11
+        sourceCompatibility JavaVersion.VERSION_25
+        targetCompatibility JavaVersion.VERSION_25
     }
-    kotlinOptions {
-        jvmTarget = '11'
+
+    kotlin {
+        jvmToolchain 25
     }
 
     buildFeatures {
