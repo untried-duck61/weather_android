@@ -28,7 +28,6 @@ import ru.untriedduck.weatherforecast.databinding.ActivityUpdateBinding
 import io.noties.markwon.Markwon
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import ru.untriedduck.weatherforecast.updates.ApkDownloader
 import ru.untriedduck.weatherforecast.updates.ApkInstaller
@@ -51,7 +50,8 @@ class UpdateActivity : AppCompatActivity() {
         const val CHANNEL_ID = "updates_channel"
         const val NOTIFICATION_ID = 1001
     }
-    private lateinit var binding : ActivityUpdateBinding
+
+    private lateinit var binding: ActivityUpdateBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityUpdateBinding.inflate(layoutInflater)
@@ -98,7 +98,10 @@ class UpdateActivity : AppCompatActivity() {
                 val latestVersion = root.getString("tag_name")
 
                 val currentVersion =
-                    packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0)).versionName
+                    packageManager.getPackageInfo(
+                        packageName,
+                        PackageManager.PackageInfoFlags.of(0)
+                    ).versionName
                         ?: "0.0.0"
 
                 binding.tvInstalledAppVersion.text = currentVersion
@@ -116,11 +119,34 @@ class UpdateActivity : AppCompatActivity() {
                 if (isUpdateNeeded(currentVersion, latestVersion)) {
                     val asset = root.getJSONArray("assets").getJSONObject(0)
                     val downloadUrl = asset.getString("browser_download_url")
+                    val fileName = asset.getString("name")
+                    val expectedSize = asset.getLong("size")
+                    val expectedDigest = asset.optString("digest", "")
 
                     val apkDownloader = ApkDownloader(this@UpdateActivity)
                     val apkInstaller = ApkInstaller(this@UpdateActivity)
 
-                    binding.btnAction.text = getString(R.string.update_activity_btn_action_download_an_update)
+                    val existingFile = File(this.filesDir, "update.apk")
+
+                    val isFileValid = existingFile.exists() &&
+                            existingFile.length() == expectedSize &&
+                            (expectedDigest.isEmpty() || verifySha256(existingFile, expectedDigest))
+
+                    if (isFileValid) {
+                        downloadedApkFile = existingFile
+                        setUpdateState(UpdateState.READY_TO_INSTALL)
+                    } else {
+                        if (existingFile.exists()) existingFile.delete()
+                        setUpdateState(UpdateState.READY_TO_DOWNLOAD)
+                    }
+
+
+                    binding.tvDownloadStatus.text = getString(
+                        R.string.download_progress_placeholder,
+                        0,
+                        0.0,
+                        0.0
+                    )
                     binding.btnAction.isEnabled = true
                     binding.btnAction.setOnClickListener {
                         when (currentUpdateState) {
@@ -131,38 +157,42 @@ class UpdateActivity : AppCompatActivity() {
 
                                 downloadJob = lifecycleScope.launch {
                                     try {
-                                        val apkFile = apkDownloader.downloadApk(downloadUrl) { downloaded, total ->
-                                            val progressPercent = if (total > 0) ((downloaded * 100) / total).toInt() else 0
-                                            val downloadedMb = downloaded.toDouble() / (1024 * 1024)
-                                            val totalMb = total.toDouble() / (1024 * 1024)
+                                        val apkFile =
+                                            apkDownloader.downloadApk(downloadUrl) { downloaded, total ->
+                                                val progressPercent =
+                                                    if (total > 0) ((downloaded * 100) / total).toInt() else 0
+                                                val downloadedMb =
+                                                    downloaded.toDouble() / (1024 * 1024)
+                                                val totalMb = total.toDouble() / (1024 * 1024)
 
-                                            runOnUiThread {
-                                                binding.downloadProgressBar.progress = progressPercent
-                                                binding.tvDownloadStatus.text = getString(
-                                                    R.string.download_progress_placeholder,
-                                                    progressPercent,
-                                                    downloadedMb,
-                                                    totalMb
-                                                )
+                                                runOnUiThread {
+                                                    binding.downloadProgressBar.progress =
+                                                        progressPercent
+                                                    binding.tvDownloadStatus.text = getString(
+                                                        R.string.download_progress_placeholder,
+                                                        progressPercent,
+                                                        downloadedMb,
+                                                        totalMb
+                                                    )
+                                                }
                                             }
-                                        }
 
                                         if (apkFile != null && apkFile.exists()) {
                                             downloadedApkFile = apkFile
                                             setUpdateState(UpdateState.READY_TO_INSTALL)
 
-                                            if (!apkInstaller.checkInstallPermission()) {
+                                            /*if (!apkInstaller.checkInstallPermission()) {
                                                 apkInstaller.openInstallSettings()
                                             } else {
                                                 apkInstaller.installApk(apkFile)
-                                            }
+                                            }*/
                                         } else {
                                             setUpdateState(UpdateState.READY_TO_DOWNLOAD)
                                             showToast(getString(R.string.update_download_failed))
                                         }
-                                    } catch (e: CancellationException) {
+                                    } catch (_: CancellationException) {
 
-                                    } catch (e: Exception) {
+                                    } catch (_: Exception) {
                                         setUpdateState(UpdateState.READY_TO_DOWNLOAD)
                                         showToast(getString(R.string.update_download_failed))
                                     } finally {
@@ -172,14 +202,12 @@ class UpdateActivity : AppCompatActivity() {
                             }
 
                             UpdateState.DOWNLOADING -> {
-                                // ИСПРАВЛЕНО: Логика отмены скачивания в один клик!
-                                downloadJob?.cancel() // Отменяем корутину скачивания
-                                setUpdateState(UpdateState.READY_TO_DOWNLOAD) // Возвращаем кнопку в исходный вид
+                                downloadJob?.cancel()
+                                setUpdateState(UpdateState.READY_TO_DOWNLOAD)
                                 showToast(getString(R.string.update_cancelled_info))
                             }
 
                             UpdateState.READY_TO_INSTALL -> {
-                                // Твоя готовая логика повторного запуска установки файла
                                 downloadedApkFile?.let { apkFile ->
                                     if (apkFile.exists()) {
                                         if (!apkInstaller.checkInstallPermission()) {
@@ -196,16 +224,20 @@ class UpdateActivity : AppCompatActivity() {
                         }
                     }
                 } else {
-                    animateViewToGone(binding.cardVersionsLeftColumn, binding.cardVersionsDivider, binding.cardVersionsRightColumn)
+                    animateViewToGone(
+                        binding.cardVersionsLeftColumn,
+                        binding.cardVersionsDivider,
+                        binding.cardVersionsRightColumn
+                    )
                     binding.btnAction.text =
                         getString(R.string.update_activity_btn_action_up_to_date)
                     binding.btnAction.isEnabled = false
                 }
 
-            } catch (e: Exception) {
+            } catch (_: Exception) {
                 binding.changelogProgress.visibility = View.GONE
             }
-        }, { error ->
+        }, { _ ->
             binding.changelogProgress.visibility = View.GONE
             showToast(getString(R.string.update_error))
         })
@@ -216,7 +248,6 @@ class UpdateActivity : AppCompatActivity() {
     private fun setUpdateState(state: UpdateState) {
         currentUpdateState = state
 
-        // Вытаскиваем цвета темы M3 динамически
         val primaryColor = MaterialColors.getColor(binding.btnAction, android.R.attr.colorPrimary)
         val errorColor = MaterialColors.getColor(binding.btnAction, android.R.attr.colorError)
 
@@ -225,7 +256,8 @@ class UpdateActivity : AppCompatActivity() {
                 binding.downloadProgressBar.visibility = View.GONE
                 binding.tvDownloadStatus.visibility = View.GONE
 
-                binding.btnAction.text = getString(R.string.update_activity_btn_action_download_an_update)
+                binding.btnAction.text =
+                    getString(R.string.update_activity_btn_action_download_an_update)
                 binding.btnAction.setIconResource(R.drawable.ic_sync)
                 binding.btnAction.backgroundTintList = ColorStateList.valueOf(primaryColor)
                 binding.btnAction.isEnabled = true
@@ -235,7 +267,6 @@ class UpdateActivity : AppCompatActivity() {
                 binding.downloadProgressBar.visibility = View.VISIBLE
                 binding.tvDownloadStatus.visibility = View.VISIBLE
 
-                // В Expressive-стиле превращаем кнопку в красную кнопку отмены
                 binding.btnAction.text =
                     getString(R.string.update_activity_btn_action_cancel_download)
                 binding.btnAction.setIconResource(R.drawable.ic_cancel)
@@ -298,7 +329,8 @@ class UpdateActivity : AppCompatActivity() {
 
                 (rightView.layoutParams as LinearLayout.LayoutParams).weight = progress
                 (divider.layoutParams as LinearLayout.LayoutParams).weight = progress
-                (leftView.layoutParams as LinearLayout.LayoutParams).weight = 1f + (1f - progress) * 2f
+                (leftView.layoutParams as LinearLayout.LayoutParams).weight =
+                    1f + (1f - progress) * 2f
 
                 rightView.requestLayout()
                 divider.requestLayout()
@@ -311,12 +343,33 @@ class UpdateActivity : AppCompatActivity() {
                     rightView.visibility = View.GONE
                     divider.visibility = View.GONE
 
-                    (rightView.layoutParams as LinearLayout.LayoutParams).height = LinearLayout.LayoutParams.MATCH_PARENT
-                    (divider.layoutParams as LinearLayout.LayoutParams).height = LinearLayout.LayoutParams.MATCH_PARENT
+                    (rightView.layoutParams as LinearLayout.LayoutParams).height =
+                        LinearLayout.LayoutParams.MATCH_PARENT
+                    (divider.layoutParams as LinearLayout.LayoutParams).height =
+                        LinearLayout.LayoutParams.MATCH_PARENT
                 }
             })
         }
 
         animator.start()
     }
+
+    private fun verifySha256(file: File, expectedDigest: String): Boolean {
+        val expectedHash = expectedDigest.removePrefix("sha256:")
+        return try {
+            val digest = java.security.MessageDigest.getInstance("SHA-256")
+            file.inputStream().use { input ->
+                val buffer = ByteArray(8192)
+                var bytesRead: Int
+                while (input.read(buffer).also { bytesRead = it } != -1) {
+                    digest.update(buffer, 0, bytesRead)
+                }
+            }
+            val actualHash = digest.digest().joinToString("") { "%02x".format(it) }
+            actualHash.equals(expectedHash, ignoreCase = true)
+        } catch (_: Exception) {
+            false
+        }
+    }
+
 }
