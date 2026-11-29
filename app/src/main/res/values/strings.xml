@@ -179,5 +179,12 @@
     <string name="visibility_val_moderate">Moderate visibility</string>
     <string name="visibility_val_good">Good visibility</string>
     <string name="visibility_val_very_good">Excellent visibility</string>
+    <string name="settings_section_useful_links">Useful links</string>
+    <string name="settings_github_link_title">Source code on GitHub</string>
+    <string name="settings_github_link_sub">Source code is available on GitHub</string>
+    <string name="settings_tg_channel_title">Developer\'s Telegram channel</string>
+    <string name="settings_tg_channel_sub">Subscribe to receive all sorts of news and updates</string>
+    <string name="settings_donate_title">Make a donation</string>
+    <string name="settings_donate_sub">You can make a donation to support the developer</string>
 
 </resources>

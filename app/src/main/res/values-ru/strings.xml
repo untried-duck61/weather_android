@@ -146,6 +146,13 @@
     <string name="visibility_val_moderate">Средняя видимость</string>
     <string name="visibility_val_good">Хорошая видимость</string>
     <string name="visibility_val_very_good">Отличная видимость</string>
+    <string name="settings_section_useful_links">Полезные ссылки</string>
+    <string name="settings_github_link_title">Исходный код на GitHub</string>
+    <string name="settings_github_link_sub">Исходный код доступен на GitHub</string>
+    <string name="settings_tg_channel_title">Telegram канал разработчика</string>
+    <string name="settings_tg_channel_sub">Подпишитесь, чтобы получать всевозможные новости и обновления</string>
+    <string name="settings_donate_title">Сделать пожертвование</string>
+    <string name="settings_donate_sub">Вы можете сделать пожертвование, чтобы поддержать разработчика</string>
 
 
 </resources>
