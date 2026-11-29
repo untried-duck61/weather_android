@@ -68,21 +68,21 @@
                 android:layout_marginBottom="24dp">
 
                 <com.google.android.material.listitem.ListItemCardView
+                    android:id="@+id/btnCheckUpdates"
                     style="@style/Widget.Material3.CardView.Filled"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:clickable="true"
+                    android:focusable="true"
                     app:contentPaddingBottom="0dp"
                     app:contentPaddingLeft="0dp"
                     app:contentPaddingRight="0dp"
-                    app:contentPaddingTop="0dp">
+                    app:contentPaddingTop="0dp"
+                    app:shapeAppearance="?attr/listItemShapeAppearanceSingle">
 
                     <LinearLayout
-                        android:id="@+id/btnCheckUpdates"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:clickable="true"
-                        android:focusable="true"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:padding="16dp">
@@ -144,6 +144,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="24dp"
                 android:orientation="vertical">
 
                 <com.google.android.material.listitem.ListItemLayout
@@ -217,11 +218,13 @@
                     android:layout_height="wrap_content">
 
                     <com.google.android.material.listitem.ListItemCardView
+                        android:id="@+id/btnChangeApiKey"
                         style="@style/Widget.Material3.CardView.Filled"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="4dp"
                         android:clickable="true"
+                        android:focusable="true"
                         app:contentPaddingBottom="0dp"
                         app:contentPaddingLeft="0dp"
                         app:contentPaddingRight="0dp"
@@ -229,11 +232,8 @@
                         app:shapeAppearance="?attr/listItemShapeAppearanceMiddle">
 
                         <LinearLayout
-                            android:id="@+id/btnChangeApiKey"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:clickable="true"
-                            android:focusable="true"
                             android:gravity="center_vertical"
                             android:orientation="horizontal"
                             android:padding="16dp">
@@ -354,7 +354,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="16dp"
-                                    android:enabled="false"/>
+                                    android:enabled="false" />
                             </LinearLayout>
 
 
@@ -375,22 +375,22 @@
                                     style="@style/Widget.Material3.TextInputLayout.FilledBox"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginTop="8dp"
-                                    app:boxCornerRadiusTopStart="16dp"
-                                    app:boxCornerRadiusTopEnd="16dp"
-                                    app:boxCornerRadiusBottomStart="16dp"
-                                    app:boxCornerRadiusBottomEnd="16dp"
-                                    app:boxStrokeWidth="0dp"
-                                    app:boxStrokeWidthFocused="0dp"
                                     android:layout_marginStart="40dp"
-                                    android:hint="@string/city_name_textfield_hint">
+                                    android:layout_marginTop="8dp"
+                                    android:hint="@string/city_name_textfield_hint"
+                                    app:boxCornerRadiusBottomEnd="16dp"
+                                    app:boxCornerRadiusBottomStart="16dp"
+                                    app:boxCornerRadiusTopEnd="16dp"
+                                    app:boxCornerRadiusTopStart="16dp"
+                                    app:boxStrokeWidth="0dp"
+                                    app:boxStrokeWidthFocused="0dp">
 
                                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
                                         android:id="@+id/city_name_textfield"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:inputType="textAutoComplete"
                                         android:backgroundTint="?attr/colorSurfaceContainer"
+                                        android:inputType="textAutoComplete"
                                         android:padding="16dp" />
                                 </com.google.android.material.textfield.TextInputLayout>
                             </FrameLayout>
