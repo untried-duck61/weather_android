@@ -28,7 +28,7 @@ class ApkDownloader(private val context: Context) {
 
                 body.byteStream().use { inputStream ->
                     FileOutputStream(apkFile).use { outputStream ->
-                        val buffer = ByteArray(8192) // Чуть увеличили буфер для скорости
+                        val buffer = ByteArray(8192)
                         var bytesRead: Int
                         var bytesWritten = 0L
 
@@ -37,7 +37,6 @@ class ApkDownloader(private val context: Context) {
 
                             outputStream.write(buffer, 0, bytesRead)
                             bytesWritten += bytesRead
-                            // Передаем текущий прогресс вверх
                             onProgress(bytesWritten, totalBytes)
                         }
                         outputStream.flush()
