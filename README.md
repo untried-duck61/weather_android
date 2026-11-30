@@ -76,7 +76,7 @@ This application requires a free API key (a unique token) to fetch weather data.
 
 * [x] Add BottomNavigation for switching between current weather forecast and daily forecast for 5 days with 3-hour intervals
 
-* [ ] Add daily forecast (almost done)
+* [x] Add daily forecast
 
 * [ ] Add useful notifications (forecast for tomorrow)
 
@@ -85,3 +85,9 @@ This application requires a free API key (a unique token) to fetch weather data.
 * [x] Implement in-app updates check.
 
 * [x] **Fix Back Button:** Call `finish()` in `FirstRunActivity` after routing to prevent returning to the onboarding/splash screen.
+
+* [ ] Add useful links and gratuitous and completely voluntary donations (WIP)
+
+## About donations
+
+Donations in the app are purely voluntary and gratuitous. The app's functionality will remain free and complete for everyone.
