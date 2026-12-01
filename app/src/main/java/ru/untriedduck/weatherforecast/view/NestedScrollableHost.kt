@@ -53,25 +53,24 @@ class NestedScrollableHost : FrameLayout {
                 initialY = e.y
                 parent.requestDisallowInterceptTouchEvent(true)
             }
-            MotionEvent.ACTION_MOVE -> {
-                val dx = e.x - initialX
-                val dy = e.y - initialY
-                val isVpHorizontal = orientation == ORIENTATION_HORIZONTAL
-                val scaledDx = dx.absoluteValue * if (isVpHorizontal) 0.5f else 1f
-                val scaledDy = dy.absoluteValue * if (isVpHorizontal) 1f else 0.5f
+            MotionEvent.ACTION_MOVE -> handleActionMove(e, orientation)
+        }
+    }
 
-                if (scaledDx > touchSlop || scaledDy > touchSlop) {
-                    if (isVpHorizontal == (scaledDy > scaledDx)) {
-                        parent.requestDisallowInterceptTouchEvent(false)
-                    } else {
-                        if (canChildScroll(orientation, if (isVpHorizontal) dx else dy)) {
-                            parent.requestDisallowInterceptTouchEvent(true)
-                        } else {
-                            parent.requestDisallowInterceptTouchEvent(false)
-                        }
-                    }
-                }
-            }
+    private fun handleActionMove(e: MotionEvent, orientation: Int) {
+        val dx = e.x - initialX
+        val dy = e.y - initialY
+        val isVpHorizontal = orientation == ORIENTATION_HORIZONTAL
+        val scaledDx = dx.absoluteValue * if (isVpHorizontal) 0.5f else 1f
+        val scaledDy = dy.absoluteValue * if (isVpHorizontal) 1f else 0.5f
+
+        if (scaledDx <= touchSlop && scaledDy <= touchSlop) return
+
+        if (isVpHorizontal == (scaledDy > scaledDx)) {
+            parent.requestDisallowInterceptTouchEvent(false)
+        } else {
+            val delta = if (isVpHorizontal) dx else dy
+            parent.requestDisallowInterceptTouchEvent(canChildScroll(orientation, delta))
         }
     }
 }
