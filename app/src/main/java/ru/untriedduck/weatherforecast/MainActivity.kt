@@ -474,13 +474,20 @@ class MainActivity : AppCompatActivity() {
             val awIata = nearestAirport?.iata.toString()
             val awName =
                 if (getString(R.string.lang) == "ru") awJson.getString("name") else nearestAirport?.englishName.toString()
-            val awRawMetar = awJson.getJSONObject("metar").optString("raw", "NULL")
-            val awRawTaf = awJson.getJSONObject("metar").optString("raw", "NULL")
-            lastAirportData = NearbyAirportWeather(awIata, awName, awRawMetar, awRawTaf)
+            val awMetar = awJson.getJSONObject("metar")
+            val awRawMetar = awMetar.optString("raw", "NULL")
+            val awRawTaf = awMetar.optString("raw", "NULL")
+            val awObservedAt = awMetar.optString("observed_at", "2025-07-08T10:39:22Z") // App creation date as fallback date string
+            lastAirportData = NearbyAirportWeather(awIata, awName, awRawMetar, awRawTaf, awObservedAt)
             nearbyAirportForecastFragment =
                 supportFragmentManager.findFragmentByTag("f2") as? NearbyAirportForecastFragment
-            lastAirportWeather = parseWeatherTokens(lastAirportData?.metarData?.substringBefore(" RMK")?.split(" "))
-            nearbyAirportForecastFragment?.updateData(lastAirportData, parseWeatherTokens(lastAirportData?.metarData?.substringBefore(" RMK")?.split(" ")), units)
+            lastAirportWeather =
+                parseWeatherTokens(lastAirportData?.metarData?.substringBefore(" RMK")?.split(" "), awObservedAt)
+            nearbyAirportForecastFragment?.updateData(
+                lastAirportData,
+                parseWeatherTokens(lastAirportData?.metarData?.substringBefore(" RMK")?.split(" "), awObservedAt),
+                units
+            )
         }, { _ ->
             errorCount++
         })
