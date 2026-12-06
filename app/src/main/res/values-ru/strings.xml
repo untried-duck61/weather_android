@@ -153,6 +153,11 @@
     <string name="settings_tg_channel_sub">Подпишитесь, чтобы получать всевозможные новости и обновления</string>
     <string name="settings_donate_title">Сделать пожертвование</string>
     <string name="settings_donate_sub">Вы можете сделать пожертвование, чтобы поддержать разработчика</string>
+    <string name="make_donation_activity_title">Сделать пожертвование</string>
+    <string name="card_info_donation_text">Вы можете сделать пожертвование и поддержать разработчика материально. Это полностью добровольно и безвозмездно. Весь функционал приложения останется бесплатным навсегда</string>
+    <string name="no_browser_found_error">Пожалуйста, установите корректный браузер и повторите попытку</string>
+    <string name="kurumoch_default_airport_name">Курумоч</string>
+    <string name="airport_last_updated_format">Обновлено в: %1$s</string>
 
 
 </resources>

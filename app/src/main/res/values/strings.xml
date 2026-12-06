@@ -184,5 +184,10 @@
     <string name="settings_tg_channel_sub">Subscribe to receive all sorts of news and updates</string>
     <string name="settings_donate_title">Make a donation</string>
     <string name="settings_donate_sub">You can make a donation to support the developer</string>
+    <string name="make_donation_activity_title">Make a donation</string>
+    <string name="card_info_donation_text">You can make a donation to provide financial support to the developer. This is entirely voluntary and carries no strings attached. All of the app’s features will remain free forever</string>
+    <string name="no_browser_found_error">Please install a suitable browser and try again</string>
+    <string name="kurumoch_default_airport_name">Kurumoch</string>
+    <string name="airport_last_updated_format">Updated at: %1$s</string>
 
 </resources>
