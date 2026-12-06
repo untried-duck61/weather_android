@@ -409,9 +409,15 @@ class MainActivity : AppCompatActivity() {
 
         /**
          * Nearby Airport weather forecast
+         *
+         * This code won't be used in the future
+         *
+         * If you need this code, you can use it :)
+         *
+         * It was partially written by AI
          */
 
-        val ourAirportsListAirportsUrl =
+        /* val ourAirportsListAirportsUrl =
             "https://davidmegginson.github.io/ourairports-data/airports.csv"
         val oaListDlStringRequest =
             StringRequest(Request.Method.GET, ourAirportsListAirportsUrl, { oaDlResponse ->
@@ -436,16 +442,32 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 }
+                nearestAirport = findNearestAirport(
+                    File(this.filesDir, "airports_min.csv"),
+                    lat.toDoubleOrNull(),
+                    lon.toDoubleOrNull()
+                )
             }, { _ ->
                 errorCount++
             })
         oaListDlStringRequest.retryPolicy = DefaultRetryPolicy(20000, 1, 1.0f)
 
-        val nearestAirport = findNearestAirport(
-            File(this.filesDir, "airports_min.csv"),
-            lat.toDouble(),
-            lon.toDouble()
-        )
+        nearestAirport = if (File(this.filesDir, "airports_min.csv").exists()) {
+            findNearestAirport(
+                File(this.filesDir, "airports_min.csv"),
+                lat.toDoubleOrNull(),
+                lon.toDoubleOrNull()
+            )
+        } else {
+            Airport(
+                "UWWW", "KUF",
+                getString(R.string.kurumoch_default_airport_name), 0f
+            )
+        }*/
+
+        nearestAirport =
+            findNearestAirport(this@MainActivity, lat.toDoubleOrNull(), lon.toDoubleOrNull())
+
         val airportWeatherUrl = getString(R.string.__metarf_api_url, nearestAirport?.icao)
         val awStringRequest = StringRequest(airportWeatherUrl, { awResponse ->
             val awJson = JSONObject(awResponse)
