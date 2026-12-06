@@ -6,6 +6,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import ru.untriedduck.weatherforecast.databinding.FragmentNearbyAirportForecastBinding
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
 
 class NearbyAirportForecastFragment : Fragment() {
@@ -36,12 +39,18 @@ class NearbyAirportForecastFragment : Fragment() {
         }
         val weather = mainAct?.lastAirportWeather
         if (weather != null && mainAct.lastAirportData != null) {
-            _binding?.tvAirportTemp?.text = getString(
+            _binding?.tvAirportTemp?.text = if (weather.temp != null) getString(
                 R.string.temp,
                 if (mainAct.units == "imperial") (weather.temp.times(
                     1.8
                 ).plus(32)).roundToInt().toString() else weather.temp.toString(),
                 if (mainAct.units == "imperial") "F" else "C"
+            ) else getString(R.string.temp_placeholder)
+            _binding?.tvAirportLastUpdated?.text = getString(
+                R.string.airport_last_updated_format,
+                Instant.parse(weather.observedAt).atZone(ZoneId.systemDefault()).format(
+                    DateTimeFormatter.ofPattern("HH:mm")
+                )
             )
             _binding?.tvAirportVisibilityValue?.text = getString(
                 R.string.visibility_text_format,
