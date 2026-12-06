@@ -613,11 +613,11 @@ class MainActivity : AppCompatActivity() {
         return nearest ?: defaultAirport
     }
 
-    fun parseWeatherTokens(tokens: List<String>?): AirportWeatherParsed {
+    fun parseWeatherTokens(tokens: List<String>?, observedAt: String): AirportWeatherParsed {
         //var windDegree = "VRB"
-        var temp = 0
+        var temp: Int? = null
         var visibility = 0.0
-        if (tokens == null) return AirportWeatherParsed(temp, visibility)
+        if (tokens == null) return AirportWeatherParsed(temp, visibility, observedAt)
         for (token in tokens) {
             /*if (token.endsWith("MPS") || token.endsWith("KT")) {
                  windDegree = token.take(3)
@@ -625,11 +625,12 @@ class MainActivity : AppCompatActivity() {
             if (token.contains("/") && token.length == 5) {
                 temp = token.split("/")[0].replace("M", "-").toInt()
             }
-            if (token.length == 4 && token.all { it.isDigit() }) {
-                visibility = (token.toDouble() / 1000.0 * 10).roundToInt() / 10.0
+            if ((token.length == 4 && token.all { it.isDigit() }) || token.length == 5 && token == "CAVOK") {
+                visibility =
+                    if (token == "CAVOK") 10.0 else (token.toDouble() / 1000.0 * 10).roundToInt() / 10.0
             }
         }
-        return AirportWeatherParsed(temp, visibility)
+        return AirportWeatherParsed(temp, visibility, observedAt)
     }
 
 }
