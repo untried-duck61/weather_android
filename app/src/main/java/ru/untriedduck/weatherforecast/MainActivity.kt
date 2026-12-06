@@ -245,7 +245,7 @@ class MainActivity : AppCompatActivity() {
             supportFragmentManager.findFragmentByTag("f0") as? CurrentForecastFragment
         forecastFragment?.changeProgressBarVisibility(View.VISIBLE)
 
-        var errorCount: Int = 0
+        var errorCount = 0
 
         val url = getString(R.string.__api_url, lat, lon, apiKey, getString(R.string.lang), units)
         val uviUrl =
