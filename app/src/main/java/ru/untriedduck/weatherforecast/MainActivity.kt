@@ -610,7 +610,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        return nearest
+        return nearest ?: defaultAirport
     }
 
     fun parseWeatherTokens(tokens: List<String>?): AirportWeatherParsed {
