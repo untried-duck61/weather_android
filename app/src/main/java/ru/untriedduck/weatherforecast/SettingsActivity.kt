@@ -1,5 +1,6 @@
 package ru.untriedduck.weatherforecast
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
@@ -10,8 +11,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -72,19 +75,14 @@ class SettingsActivity : AppCompatActivity() {
             binding.tvCurrentVersion.text = getString(R.string.tv_current_version_format, "unknown")
         }
 
-        // 1. Получаем доступ к SharedPreferences (они у тебя называются "PREFERENCES")
         val shared: SharedPreferences = getSharedPreferences("PREFERENCES", MODE_PRIVATE)
         val editor: SharedPreferences.Editor = shared.edit()
 
-        // 2. Читаем сохраненный выбор (по умолчанию false - Цельсий)
         val isFahrenheit = shared.getBoolean("use_fahrenheit", false)
 
-        // 3. Ставим тумблер в нужное положение при входе на экран
         binding.switchTempUnit.isChecked = isFahrenheit
 
-        // 4. Пишем слушатель переключения тумблера
         binding.switchTempUnit.setOnCheckedChangeListener { _, isChecked ->
-            // Сохраняем выбор пользователя (true, если включен Фаренгейт)
             with(editor) {
                 putBoolean("use_fahrenheit", isChecked)
                 apply()
@@ -121,11 +119,35 @@ class SettingsActivity : AppCompatActivity() {
 
             override fun afterTextChanged(s: Editable?) {
                 val query = s.toString().trim()
-                if (query.length >= 3) { // Запрос от 3 букв
+                if (query.length >= 3) {
                     fetchCities(query, shared)
                 }
             }
         })
+
+        binding.itemGitHubLink.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW, "https://github.com/untried-duck61/weather_android/".toUri())
+            startActivity(intent)
+        }
+
+        binding.itemTelegramChannelLink.setOnClickListener {
+            val intent = Intent(Intent.ACTION_VIEW, "tg://resolve?domain=programirovt20".toUri())
+            try {
+                startActivity(intent)
+            } catch (_: ActivityNotFoundException) {
+                val webIntent = Intent(Intent.ACTION_VIEW, "https://t.me/programirovt20".toUri())
+                try {
+                    startActivity(webIntent)
+                } catch (_: ActivityNotFoundException) {
+                    Toast.makeText(this@SettingsActivity, R.string.no_browser_found_error, Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+
+        binding.itemMakeADonationScreen.setOnClickListener {
+            val intent = Intent(this, MakeDonationActivity::class.java)
+            startActivity(intent)
+        }
 
     }
 
@@ -151,7 +173,6 @@ class SettingsActivity : AppCompatActivity() {
             }
             .show()
 
-        // 1. Центрируем текст сообщения
         dialog.findViewById<TextView>(android.R.id.message)?.gravity = Gravity.CENTER
     }
 
@@ -176,7 +197,6 @@ class SettingsActivity : AppCompatActivity() {
                 for (i in 0 until jsonArray.length()) {
                     val obj = jsonArray.getJSONObject(i)
 
-                    // Собираем красивую строку: "Имя, Страна (Область)"
                     val name = if (obj.getJSONObject("local_names")
                             .getString(getString(R.string.lang)) == null
                     ) obj.getString("name") else obj.getJSONObject("local_names")
