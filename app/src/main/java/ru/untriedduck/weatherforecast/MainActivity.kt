@@ -582,11 +582,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    fun findNearestAirport(csvFile: File, userLat: Double, userLon: Double): Airport? {
+    fun findNearestAirport(context: Context, userLat: Double?, userLon: Double?): Airport {
+        val defaultAirport = Airport(
+            "UWWW", "KUF",
+            getString(R.string.kurumoch_default_airport_name), 0f
+        )
+        if (userLat == null || userLon == null) return defaultAirport
         var nearest: Airport? = null
         var minDistance = Float.MAX_VALUE
         val results = FloatArray(1)
-        csvFile.bufferedReader().useLines { lines ->
+        context.assets.open("airports_min.csv").bufferedReader().useLines { lines ->
             lines.forEach { line ->
                 val parts = line.split(";")
                 if (parts.size != 5) return@forEach
