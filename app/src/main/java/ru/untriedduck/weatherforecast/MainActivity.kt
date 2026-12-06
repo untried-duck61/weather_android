@@ -646,14 +646,16 @@ data class NearbyAirportWeather(
     val iata: String,
     val name: String,
     val metarData: String,
-    val tafData: String
+    val tafData: String,
+    val observedAt: String
 )
 
 
 data class AirportWeatherParsed(
     /*val windDegree: String,
     val windSpeed: Int,*/
-    val temp: Int,
-    val visibility: Double
+    val temp: Int? = null,
+    val visibility: Double,
+    val observedAt: String
 )
 
