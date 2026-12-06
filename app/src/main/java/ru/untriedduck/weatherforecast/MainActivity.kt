@@ -499,10 +499,7 @@ class MainActivity : AppCompatActivity() {
         requestQueue.add(uviStringRequest)
         requestQueue.add(aqiStringRequest)
         requestQueue.add(dailyStringRequest)
-        if (!ensureAirportsList()) {
-            requestQueue.add(oaListDlStringRequest)
-            requestQueue.add(awStringRequest)
-        } else requestQueue.add(awStringRequest)
+        requestQueue.add(awStringRequest)
 
         if (errorCount > 0) {
             forecastFragment?.changeProgressBarVisibility(View.GONE)
@@ -524,11 +521,6 @@ class MainActivity : AppCompatActivity() {
                 show()
             }
         }
-    }
-
-    fun ensureAirportsList(): Boolean {
-        val csvFile = File(this.filesDir, "airports_min.csv")
-        return csvFile.exists() && csvFile.length() > 0
     }
 
     fun getDewPoint(temp: Double, humidity: Double, units: String): Int {
