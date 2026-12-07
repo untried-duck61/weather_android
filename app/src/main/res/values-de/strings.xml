@@ -157,4 +157,5 @@
     <string name="no_browser_found_error">Bitte installieren Sie einen geeigneten Browser und versuchen Sie es erneut</string>
     <string name="kurumoch_default_airport_name">Kurumotsch</string>
     <string name="airport_last_updated_format">Aktualisiert um: %1$s</string>
+    <string name="card_info_rus_cards_only_text">Es werden nur Karten russischer Banken akzeptiert</string>
 </resources>

@@ -189,5 +189,6 @@
     <string name="no_browser_found_error">Please install a suitable browser and try again</string>
     <string name="kurumoch_default_airport_name">Kurumoch</string>
     <string name="airport_last_updated_format">Updated at: %1$s</string>
+    <string name="card_info_rus_cards_only_text">Only cards from Russian banks are accepted</string>
 
 </resources>
