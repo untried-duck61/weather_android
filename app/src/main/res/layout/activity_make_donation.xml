@@ -84,10 +84,10 @@
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/cardWarningFirstTime"
                 style="@style/Widget.Material3.CardView.Filled"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
                 app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Large">
 
                 <LinearLayout
