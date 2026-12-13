@@ -144,6 +144,10 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        if (BuildConfig.YOOMONEY_WALLET == null) {
+            binding.itemMakeADonationScreen.isEnabled = false
+        }
+        
         binding.itemMakeADonationScreen.setOnClickListener {
             val intent = Intent(this, MakeDonationActivity::class.java)
             startActivity(intent)
