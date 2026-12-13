@@ -38,66 +38,96 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/progressBar" />
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/mainWeatherGroup"
-            android:layout_width="wrap_content"
+            style="@style/Widget.Material3.CardView.Filled"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
+            android:backgroundTint="?attr/colorTertiaryContainer"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvUpdateStatus">
+            app:layout_constraintTop_toBottomOf="@id/tvUpdateStatus"
+            app:shapeAppearance="?attr/shapeAppearanceCornerExtraLarge">
 
-            <TextView
-                android:id="@+id/tvTemp"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="sans-serif-light"
-                android:text="@string/temp_placeholder"
-                android:textColor="?attr/colorOnSurface"
-                android:textSize="72sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="20dp">
 
-            <ImageView
-                android:id="@+id/imgCondition"
-                android:layout_width="96dp"
-                android:layout_height="96dp"
-                android:layout_marginStart="16dp"
-                android:contentDescription="@string/img_condition_desc"
-                android:src="@drawable/ic_weather_unknown" />
-        </LinearLayout>
+                <FrameLayout
+                    android:layout_width="132dp"
+                    android:layout_height="132dp">
 
-        <TextView
-            android:id="@+id/tvDesc"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/unknown"
-            android:textAppearance="@style/TextAppearance.Material3.HeadlineSmall"
-            android:textColor="?attr/colorOnSurface"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/mainWeatherGroup" />
+                    <ImageView
+                        android:layout_width="132dp"
+                        android:layout_height="132dp"
+                        android:layout_gravity="center"
+                        android:alpha="0.18"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_scallop_shape"
+                        app:tint="?attr/colorOnTertiaryContainer" />
 
-        <TextView
-            android:id="@+id/tvFeelsLike"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/feels_like_placeholder"
-            android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
-            android:textColor="?android:attr/textColorSecondary"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvDesc" />
+
+                    <ImageView
+                        android:id="@+id/imgCondition"
+                        android:layout_width="100dp"
+                        android:layout_height="100dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/img_condition_desc"
+                        android:src="@drawable/ic_weather_unknown" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvTemp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/google_sans_flex"
+                        android:includeFontPadding="false"
+                        android:text="@string/temp_placeholder"
+                        android:textColor="?attr/colorOnTertiaryContainer"
+                        android:textSize="48sp" />
+
+                    <TextView
+                        android:id="@+id/tvDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/unknown"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                        android:textColor="?attr/colorOnTertiaryContainer" />
+
+                    <TextView
+                        android:id="@+id/tvFeelsLike"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/feels_like_placeholder"
+                        android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+                        android:textColor="?attr/colorOnTertiaryContainer"
+                        android:alpha="0.8" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
 
         <androidx.constraintlayout.widget.ConstraintLayout
             android:id="@+id/layoutExpressiveGrid"
             android:layout_width="match_parent"
-            android:layout_height="180dp"
+            android:layout_height="190dp"
             android:layout_marginTop="24dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvFeelsLike">
+            app:layout_constraintTop_toBottomOf="@id/mainWeatherGroup">
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardHumidity"
