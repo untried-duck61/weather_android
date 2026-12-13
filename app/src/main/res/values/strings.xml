@@ -190,5 +190,17 @@
     <string name="kurumoch_default_airport_name">Kurumoch</string>
     <string name="airport_last_updated_format">Updated at: %1$s</string>
     <string name="card_info_rus_cards_only_text">Only cards from Russian banks are accepted</string>
+    <string name="airport_not_full_data_notice">Some data may be missing. Do not use for flight preparation</string>
+    <string name="label_choose_amount_to_pay">Select an amount</string>
+    <string name="chip_ten_rub" translatable="false">10 ₽</string>
+    <string name="chip_twenty_rub" translatable="false">20 ₽</string>
+    <string name="chip_fifty_rub" translatable="false">50 ₽</string>
+    <string name="chip_hundred_rub" translatable="false">100 ₽</string>
+    <string name="chip_two_hundred_rub" translatable="false">200 ₽</string>
+    <string name="tf_sum_error_invalid_sum">Invalid amount. Please write a number from 10 to 15000</string>
+    <string name="label_choose_payment_method">Transfer method</string>
+    <string name="payment_method_bank_card">Bank card</string>
+    <string name="payment_method_yoomoney_wallet">YooMoney wallet</string>
+    <string name="donation_targets_string" translatable="false">Безвозмездный подарок автору приложения</string>
 
 </resources>

@@ -159,6 +159,12 @@
     <string name="kurumoch_default_airport_name">Курумоч</string>
     <string name="airport_last_updated_format">Обновлено в: %1$s</string>
     <string name="card_info_rus_cards_only_text">Принимаются карты только российских банков</string>
+    <string name="airport_not_full_data_notice">Некоторые данные могут отсутствовать. Не используйте для подготовки к полётам</string>
+    <string name="label_choose_amount_to_pay">Выберите сумму</string>
+    <string name="tf_sum_error_invalid_sum">Недопустимая сумма. Пожалуйста, введите число от 10 до 15 000</string>
+    <string name="label_choose_payment_method">Способ перевода</string>
+    <string name="payment_method_bank_card">Банковская карта</string>
+    <string name="payment_method_yoomoney_wallet">Кошелёк ЮMoney</string>
 
 
 </resources>

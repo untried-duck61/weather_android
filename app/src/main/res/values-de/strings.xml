@@ -158,4 +158,10 @@
     <string name="kurumoch_default_airport_name">Kurumotsch</string>
     <string name="airport_last_updated_format">Aktualisiert um: %1$s</string>
     <string name="card_info_rus_cards_only_text">Es werden nur Karten russischer Banken akzeptiert</string>
+    <string name="airport_not_full_data_notice">Einige Daten könnten fehlen. Nicht zur Flugvorbereitung verwenden</string>
+    <string name="label_choose_amount_to_pay">Wählen Sie einen Betrag</string>
+    <string name="tf_sum_error_invalid_sum">Ungültiger Betrag. Bitte geben Sie eine Zahl zwischen 10 und 15.000 ein</string>
+    <string name="label_choose_payment_method">Zahlungsart</string>
+    <string name="payment_method_bank_card">Bankkarte</string>
+    <string name="payment_method_yoomoney_wallet">YooMoney-Wallet</string>
 </resources>
