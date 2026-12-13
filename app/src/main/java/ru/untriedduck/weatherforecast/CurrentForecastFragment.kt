@@ -61,7 +61,7 @@ class CurrentForecastFragment : Fragment() {
                 getString(R.string.temp, temp, if (units == "imperial") "F" else "C")
             tvTemp.setFlexStyle(400, 50f)
 
-            tvDesc.text = getString(R.string.tv_desc_text, desc)
+            tvDesc.text = getString(R.string.tv_desc_text, desc).replaceFirstChar { it.uppercase() }
 
             tvFeelsLike.text = getString(
                 R.string.feels_like_text,
