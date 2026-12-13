@@ -35,6 +35,7 @@ class NearbyAirportForecastFragment : Fragment() {
         if (mainAct?.lastAirportData != null) {
             val lastAirportData = mainAct.lastAirportData
             _binding?.tvAirportName?.text = lastAirportData?.iata
+            _binding?.tvAirportName?.setFlexStyle(400, 50f)
             _binding?.tvAirportFullName?.text = lastAirportData?.name
         }
         val weather = mainAct?.lastAirportWeather
@@ -90,5 +91,20 @@ class NearbyAirportForecastFragment : Fragment() {
                 else -> getString(R.string.unknown)
             }
         } else getString(R.string.unknown)
+    }
+
+    private val typefaceCache = mutableMapOf<String, Typeface>()
+
+    fun TextView.setFlexStyle(weight: Int = 400, round: Float = 0f, width: Float = 100f) {
+        val settings = "'wght' $weight, 'ROND' $round, 'wdth' $width"
+
+        typeface = typefaceCache.getOrPut(settings) {
+            val font = Font.Builder(context.resources, R.font.google_sans_flex)
+                .setFontVariationSettings(settings)
+                .build()
+
+            val family = FontFamily.Builder(font).build()
+            Typeface.CustomFallbackBuilder(family).build()
+        }
     }
 }

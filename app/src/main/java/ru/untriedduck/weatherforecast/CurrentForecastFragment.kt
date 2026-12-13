@@ -59,6 +59,7 @@ class CurrentForecastFragment : Fragment() {
         _binding?.apply {
             tvTemp.text =
                 getString(R.string.temp, temp, if (units == "imperial") "F" else "C")
+            tvTemp.setFlexStyle(400, 50f)
 
             tvDesc.text = getString(R.string.tv_desc_text, desc)
 
@@ -258,6 +259,21 @@ class CurrentForecastFragment : Fragment() {
             visibility in 4.0..9.9 -> getString(R.string.visibility_val_good)
             visibility >= 10.0 -> getString(R.string.visibility_val_very_good)
             else -> getString(R.string.unknown)
+        }
+    }
+
+    private val typefaceCache = mutableMapOf<String, Typeface>()
+
+    fun TextView.setFlexStyle(weight: Int = 400, round: Float = 0f, width: Float = 100f) {
+        val settings = "'wght' $weight, 'ROND' $round, 'wdth' $width"
+
+        typeface = typefaceCache.getOrPut(settings) {
+            val font = Font.Builder(context.resources, R.font.google_sans_flex)
+                .setFontVariationSettings(settings)
+                .build()
+
+            val family = FontFamily.Builder(font).build()
+            Typeface.CustomFallbackBuilder(family).build()
         }
     }
 }
