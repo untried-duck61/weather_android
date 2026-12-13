@@ -6,7 +6,7 @@ plugins {
 import java.text.SimpleDateFormat
 
 def majorVersion = 0
-def minorVersion = 11
+def minorVersion = 12
 
 static def getBuildDate() {
     return new SimpleDateFormat("yyMMdd").format(new Date())
