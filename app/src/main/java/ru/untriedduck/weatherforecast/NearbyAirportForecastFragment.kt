@@ -1,10 +1,14 @@
 package ru.untriedduck.weatherforecast
 
+import android.graphics.Typeface
+import android.graphics.fonts.Font
+import android.graphics.fonts.FontFamily
 import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.TextView
 import ru.untriedduck.weatherforecast.databinding.FragmentNearbyAirportForecastBinding
 import java.time.Instant
 import java.time.ZoneId
