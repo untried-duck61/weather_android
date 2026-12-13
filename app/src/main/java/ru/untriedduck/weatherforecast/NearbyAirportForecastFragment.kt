@@ -44,13 +44,15 @@ class NearbyAirportForecastFragment : Fragment() {
         }
         val weather = mainAct?.lastAirportWeather
         if (weather != null && mainAct.lastAirportData != null) {
-            _binding?.tvAirportTemp?.text = if (weather.temp != null) getString(
-                R.string.temp,
-                if (mainAct.units == "imperial") (weather.temp.times(
-                    1.8
-                ).plus(32)).roundToInt().toString() else weather.temp.toString(),
-                if (mainAct.units == "imperial") "F" else "C"
-            ) else getString(R.string.temp_placeholder)
+            _binding?.tvAirportTemp?.text =
+                if (weather.temp != null) getString(
+                    R.string.temp,
+                    if (mainAct.units == "imperial") (weather.temp.times(
+                        1.8
+                    ).plus(32)).roundToInt().toString() else weather.temp.toString(),
+                    if (mainAct.units == "imperial") "F" else "C"
+                ) else getString(R.string.temp_placeholder)
+            _binding?.tvAirportTemp?.setFlexStyle(400, 50f)
             _binding?.tvAirportLastUpdated?.text = getString(
                 R.string.airport_last_updated_format,
                 Instant.parse(weather.observedAt).atZone(ZoneId.systemDefault()).format(
@@ -69,13 +71,13 @@ class NearbyAirportForecastFragment : Fragment() {
         _binding?.apply {
             tvAirportName.text = data?.iata
             tvAirportFullName.text = data?.name
-            tvAirportTemp.text = getString(
+            tvAirportTemp.text = if (parsedData?.temp != null) getString(
                 R.string.temp,
-                if (units == "imperial") (parsedData?.temp?.times(
+                if (units == "imperial") (parsedData.temp.times(
                     1.8
-                )?.plus(32))?.roundToInt().toString() else parsedData?.temp.toString(),
+                ).plus(32)).roundToInt().toString() else parsedData.temp.toString(),
                 if (units == "imperial") "F" else "C"
-            )
+            ) else getString(R.string.temp_placeholder)
             tvAirportVisibilityValue.text = getString(
                 R.string.visibility_text_format,
                 java.text.DecimalFormat("#.#").format(parsedData?.visibility)
