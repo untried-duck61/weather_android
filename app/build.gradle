@@ -31,6 +31,14 @@ def getCommitCount() {
 def commits = getCommitCount()
 def buildDate = getBuildDate()
 
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { stream ->
+        localProps.load(stream)
+    }
+}
+
 android {
     namespace 'ru.untriedduck.weatherforecast'
     compileSdk 36
@@ -44,6 +52,8 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         resConfigs "ru", "en"
+
+        buildConfigField "String", "YOOMONEY_WALLET", "\"${localProps.getProperty('yoomoney.wallet', '')}\""
     }
 
     buildTypes {
@@ -64,6 +74,7 @@ android {
 
     buildFeatures {
         viewBinding true
+        buildConfig true
     }
 }
 
