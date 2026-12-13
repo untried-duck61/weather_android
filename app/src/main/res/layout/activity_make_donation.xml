@@ -124,50 +124,62 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Выберите сумму"
+                android:text="@string/label_choose_amount_to_pay"
                 android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
                 android:textColor="?attr/colorPrimary" />
 
             <com.google.android.material.chip.ChipGroup
+                android:id="@+id/amountChipGroup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                app:chipSpacing="8dp"
                 app:singleSelection="true">
 
                 <com.google.android.material.chip.Chip
+                    android:id="@+id/chip10sum"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checkable="true"
-                    android:text="10 ₽"
+                    android:text="@string/chip_ten_rub"
                     app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Large" />
 
                 <com.google.android.material.chip.Chip
+                    android:id="@+id/chip20sum"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checkable="true"
-                    android:text="20 ₽"
+                    android:text="@string/chip_twenty_rub"
                     app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Large" />
 
                 <com.google.android.material.chip.Chip
+                    android:id="@+id/chip50sum"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checkable="true"
                     android:checked="true"
-                    android:text="50 ₽"
+                    android:text="@string/chip_fifty_rub"
                     app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Large" />
 
                 <com.google.android.material.chip.Chip
+                    android:id="@+id/chip100sum"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checkable="true"
-                    android:text="100 ₽"
+                    android:text="@string/chip_hundred_rub"
                     app:chipIconVisible="false"
                     app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Large" />
 
                 <com.google.android.material.chip.Chip
+                    android:id="@+id/chip200sum"
+                    style="@style/Widget.Material3.Chip.Filter"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:checkable="true"
-                    android:text="200 ₽"
+                    android:text="@string/chip_two_hundred_rub"
                     app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Large" />
             </com.google.android.material.chip.ChipGroup>
 
