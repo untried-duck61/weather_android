@@ -257,18 +257,18 @@
             android:gravity="center_horizontal"
             android:orientation="horizontal">
 
-            <com.google.android.material.imageview.ShapeableImageView
+            <ImageView
                 android:layout_width="50dp"
                 android:layout_height="15dp"
                 android:src="@drawable/mir" />
 
-            <com.google.android.material.imageview.ShapeableImageView
+            <ImageView
                 android:layout_width="26dp"
                 android:layout_height="16dp"
                 android:layout_marginStart="8dp"
                 android:src="@drawable/mastercard" />
 
-            <com.google.android.material.imageview.ShapeableImageView
+            <ImageView
                 android:layout_width="21.125dp"
                 android:layout_height="15dp"
                 android:layout_marginStart="8dp"
