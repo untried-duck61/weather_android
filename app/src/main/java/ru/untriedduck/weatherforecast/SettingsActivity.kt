@@ -107,13 +107,15 @@ class SettingsActivity : AppCompatActivity() {
                 apply()
             }
             binding.cityNameTextfieldContainer.post {
-                binding.cityNameTextfieldContainer.visibility = if (!isChecked) View.VISIBLE else View.GONE
+                binding.cityNameTextfieldContainer.visibility =
+                    if (!isChecked) View.VISIBLE else View.GONE
                 binding.cityNameTextfieldContainer.requestLayout()
             }
         }
 
         binding.cityNameTextfieldContainer.post {
-            binding.cityNameTextfieldContainer.visibility = if (!shared.getBoolean("USE_GPS", false)) View.VISIBLE else View.GONE
+            binding.cityNameTextfieldContainer.visibility =
+                if (!shared.getBoolean("USE_GPS", false)) View.VISIBLE else View.GONE
         }
 
         searchAdapter =
@@ -133,7 +135,10 @@ class SettingsActivity : AppCompatActivity() {
         })
 
         binding.itemGitHubLink.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW, "https://github.com/untried-duck61/weather_android/".toUri())
+            val intent = Intent(
+                Intent.ACTION_VIEW,
+                "https://github.com/untried-duck61/weather_android/".toUri()
+            )
             startActivity(intent)
         }
 
@@ -146,7 +151,11 @@ class SettingsActivity : AppCompatActivity() {
                 try {
                     startActivity(webIntent)
                 } catch (_: ActivityNotFoundException) {
-                    Toast.makeText(this@SettingsActivity, R.string.no_browser_found_error, Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        this@SettingsActivity,
+                        R.string.no_browser_found_error,
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         }
@@ -154,7 +163,7 @@ class SettingsActivity : AppCompatActivity() {
         if (BuildConfig.YOOMONEY_WALLET == null) {
             binding.itemMakeADonationScreen.isEnabled = false
         }
-        
+
         binding.itemMakeADonationScreen.setOnClickListener {
             val intent = Intent(this, MakeDonationActivity::class.java)
             startActivity(intent)
