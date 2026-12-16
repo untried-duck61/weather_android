@@ -187,19 +187,23 @@ class SettingsActivity : AppCompatActivity() {
         dialog.findViewById<TextView>(android.R.id.message)?.gravity = Gravity.CENTER
     }
 
-    private fun fetchCities(query: String, shared: SharedPreferences) {
-        val retrofit = retrofit2.Retrofit.Builder()
-            .baseUrl("https://api.openweathermap.org")
-            .build()
+    private fun fetchCities(query: String, shared: SharedPreferences, requestQueue: RequestQueue) {
 
-        val apiService = retrofit.create(HelperApiMethods::class.java)
-        lifecycleScope.launch {
-            try {
-                val responseBody =
-                    apiService.getCitiesByQuery(query, 5, shared.getString("apiKey", "")!!)
-                val jsonString = responseBody.string()
 
-                val jsonArray = JSONArray(jsonString)
+        val citiesRequest = StringRequest(
+            Request.Method.GET,
+            getString(
+                R.string.__city_search_api_url, URLEncoder.encode(
+                    query,
+                    "UTF-8"
+                ), shared.getString("apiKey", "")
+            ),
+
+
+            { citiesResponse ->
+
+                val jsonArray =
+                    JSONArray(citiesResponse.toString())
 
                 citiesNames.clear()
                 citiesLat.clear()
@@ -208,10 +212,9 @@ class SettingsActivity : AppCompatActivity() {
                 for (i in 0 until jsonArray.length()) {
                     val obj = jsonArray.getJSONObject(i)
 
-                    val name = if (obj.getJSONObject("local_names")
-                            .getString(getString(R.string.lang)) == null
-                    ) obj.getString("name") else obj.getJSONObject("local_names")
-                        .getString(getString(R.string.lang))
+                    val name = obj.optJSONObject("local_names")
+                        ?.optString(getString(R.string.lang)).takeIf { !it.isNullOrEmpty() }
+                        ?: obj.optString("name", "")
                     val country = obj.getString("country")
                     val state = obj.optString("state", "")
                     val fullName =
@@ -223,11 +226,12 @@ class SettingsActivity : AppCompatActivity() {
                 }
 
                 searchAdapter.notifyDataSetChanged()
+            }, { _ ->
+                binding.cityNameTextfieldLayout.error =
+                    getString(R.string.unable_to_fetch_cities)
+            })
 
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
+        requestQueue.add(citiesRequest)
     }
 
 }
