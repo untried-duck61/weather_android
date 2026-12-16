@@ -102,7 +102,8 @@ class FirstRunActivity : AppCompatActivity() {
             }
         }
 
-        searchAdapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, citiesNames)
+        searchAdapter =
+            NoFilterAdapter(this, android.R.layout.simple_dropdown_item_1line, citiesNames)
         binding.citySearchAutoComplete.setAdapter(searchAdapter)
 
         binding.citySearchAutoComplete.addTextChangedListener(object : TextWatcher {
@@ -111,8 +112,8 @@ class FirstRunActivity : AppCompatActivity() {
 
             override fun afterTextChanged(s: Editable?) {
                 val query = s.toString().trim()
-                if (query.length >= 3) { // Запрос от 3 букв
-                    fetchCities(query, shared)
+                if (query.length >= 3) {
+                    fetchCities(query, requestQueue)
                 }
             }
         })
@@ -133,47 +134,55 @@ class FirstRunActivity : AppCompatActivity() {
         }
     }
 
-    private fun fetchCities(query: String, shared: SharedPreferences) {
-        val retrofit = retrofit2.Retrofit.Builder()
-            .baseUrl("https://api.openweathermap.org")
-            .build()
+    private fun fetchCities(query: String, requestQueue: RequestQueue) {
+        if (binding.tfApiKey.text.isNullOrEmpty() && !binding.citySearchAutoComplete.text.isNullOrEmpty()) {
+            binding.citySearchInputLayout.error =
+                getString(R.string.blank_api_key_error_city_search)
+        } else {
+            binding.citySearchInputLayout.error = null
 
-        val apiService = retrofit.create(HelperApiMethods::class.java)
-        lifecycleScope.launch {
-            try {
-                val responseBody =
-                    apiService.getCitiesByQuery(query, 5, binding.tfApiKey.text.toString())
-                val jsonString = responseBody.string()
+            val citiesRequest = StringRequest(
+                Request.Method.GET,
+                getString(
+                    R.string.__city_search_api_url, URLEncoder.encode(
+                        query,
+                        "UTF-8"
+                    ), binding.tfApiKey.text.toString()
+                ),
 
-                val jsonArray = JSONArray(jsonString)
 
-                citiesNames.clear()
-                citiesLat.clear()
-                citiesLon.clear()
+                { citiesResponse ->
 
-                for (i in 0 until jsonArray.length()) {
-                    val obj = jsonArray.getJSONObject(i)
+                    val jsonArray =
+                        JSONArray(citiesResponse.toString())
 
-                    // Собираем красивую строку: "Имя, Страна (Область)"
-                    val name = if (obj.getJSONObject("local_names")
-                            .getString(getString(R.string.lang)) == null
-                    ) obj.getString("name") else obj.getJSONObject("local_names")
-                        .getString(getString(R.string.lang))
-                    val country = obj.getString("country")
-                    val state = obj.optString("state", "")
-                    val fullName =
-                        if (state.isNotEmpty()) "$name, $country ($state)" else "$name, $country"
+                    citiesNames.clear()
+                    citiesLat.clear()
+                    citiesLon.clear()
 
-                    citiesNames.add(fullName)
-                    citiesLat.add(obj.getDouble("lat"))
-                    citiesLon.add(obj.getDouble("lon"))
-                }
+                    for (i in 0 until jsonArray.length()) {
+                        val obj = jsonArray.getJSONObject(i)
 
-                searchAdapter.notifyDataSetChanged()
+                        val name = obj.optJSONObject("local_names")
+                            ?.optString(getString(R.string.lang)).takeIf { !it.isNullOrEmpty() }
+                            ?: obj.optString("name", "")
+                        val country = obj.getString("country")
+                        val state = obj.optString("state", "")
+                        val fullName =
+                            if (state.isNotEmpty()) "$name, $country ($state)" else "$name, $country"
 
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
+                        citiesNames.add(fullName)
+                        citiesLat.add(obj.getDouble("lat"))
+                        citiesLon.add(obj.getDouble("lon"))
+                    }
+
+                    searchAdapter.notifyDataSetChanged()
+                }, { _ ->
+                    binding.citySearchInputLayout.error =
+                        getString(R.string.unable_to_fetch_cities)
+                })
+
+            requestQueue.add(citiesRequest)
         }
     }
 }
