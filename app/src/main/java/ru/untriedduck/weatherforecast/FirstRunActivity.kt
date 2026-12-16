@@ -29,7 +29,7 @@ class FirstRunActivity : AppCompatActivity() {
     private val citiesLat = ArrayList<Double>()
     private val citiesLon = ArrayList<Double>()
 
-    private lateinit var searchAdapter: ArrayAdapter<String>
+    private lateinit var searchAdapter: NoFilterAdapter
     private lateinit var binding: ActivityFirstRunBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
