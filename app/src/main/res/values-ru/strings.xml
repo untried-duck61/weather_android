@@ -101,7 +101,7 @@
     <string name="update_ready_notify_text">Нажмите, чтобы установить</string>
     <string name="update_indicator_checking">Проверка обновлений...</string>
     <string name="weather_notify_channel_title">Прогноз погоды</string>
-    <string name="weather_notify_channel_desc">Уведомления о погоде прямо сейчас</string>
+    <string name="weather_notify_channel_desc">Ежедневные уведомления с прогнозом погоды на сегодня и завтра</string>
     <string name="update_activity_toolbar_title">Обновление приложения</string>
     <string name="card_versions_compare_installed_label">Установлена</string>
     <string name="card_versions_compare_available_label">Доступна</string>
@@ -165,6 +165,8 @@
     <string name="label_choose_payment_method">Способ перевода</string>
     <string name="payment_method_bank_card">Банковская карта</string>
     <string name="payment_method_yoomoney_wallet">Кошелёк ЮMoney</string>
+    <string name="blank_api_key_error_city_search">Сначала введите ключ API</string>
+    <string name="unable_to_fetch_cities">Не удалось получить список городов</string>
 
 
 </resources>

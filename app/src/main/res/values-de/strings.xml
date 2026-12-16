@@ -101,7 +101,7 @@
     <string name="update_ready_notify_text">Zum Installieren tippen</string>
     <string name="update_indicator_checking">Suche nach Updates...</string>
     <string name="weather_notify_channel_title">Wettervorhersage</string>
-    <string name="weather_notify_channel_desc">Benachrichtigungen über das aktuelle Wetter</string>
+    <string name="weather_notify_channel_desc">Tägliche Wettervorhersage-Benachrichtigungen für heute und morgen</string>
     <string name="update_activity_toolbar_title">App-Update</string>
     <string name="card_versions_compare_installed_label">Installiert</string>
     <string name="card_versions_compare_available_label">Verfügbar</string>
@@ -164,4 +164,6 @@
     <string name="label_choose_payment_method">Zahlungsart</string>
     <string name="payment_method_bank_card">Bankkarte</string>
     <string name="payment_method_yoomoney_wallet">YooMoney-Wallet</string>
+    <string name="blank_api_key_error_city_search">Geben Sie zuerst den API-Schlüssel ein</string>
+    <string name="unable_to_fetch_cities">Abruf der Städte-Liste fehlgeschlagen</string>
 </resources>
