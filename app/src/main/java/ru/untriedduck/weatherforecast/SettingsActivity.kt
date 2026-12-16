@@ -137,6 +137,15 @@ class SettingsActivity : AppCompatActivity() {
             }
         })
 
+        binding.cityNameTextfield.setOnItemClickListener { _, _, position, _ ->
+            shared.edit().apply {
+                putString("SELECTED_CITY_NAME", citiesNames[position])
+                putString("SELECTED_CITY_LAT", citiesLat[position].toString())
+                putString("SELECTED_CITY_LON", citiesLon[position].toString())
+                apply()
+            }
+        }
+
         binding.itemGitHubLink.setOnClickListener {
             val intent = Intent(
                 Intent.ACTION_VIEW,
