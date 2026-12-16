@@ -350,26 +350,26 @@
 
                                 <com.google.android.material.textfield.TextInputLayout
                                     android:id="@+id/city_name_textfield_layout"
-                                    style="@style/Widget.Material3.TextInputLayout.FilledBox"
+                                    style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="40dp"
                                     android:layout_marginTop="8dp"
                                     android:hint="@string/city_name_textfield_hint"
+                                    app:boxBackgroundColor="?attr/colorSurfaceContainer"
                                     app:boxCornerRadiusBottomEnd="16dp"
                                     app:boxCornerRadiusBottomStart="16dp"
                                     app:boxCornerRadiusTopEnd="16dp"
                                     app:boxCornerRadiusTopStart="16dp"
                                     app:boxStrokeWidth="0dp"
-                                    app:boxStrokeWidthFocused="0dp">
+                                    app:boxStrokeWidthFocused="0dp"
+                                    app:endIconMode="clear_text">
 
                                     <com.google.android.material.textfield.MaterialAutoCompleteTextView
                                         android:id="@+id/city_name_textfield"
                                         android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:backgroundTint="?attr/colorSurfaceContainer"
-                                        android:inputType="textAutoComplete"
-                                        android:padding="16dp" />
+                                        android:inputType="textAutoComplete" />
                                 </com.google.android.material.textfield.TextInputLayout>
                             </FrameLayout>
                         </LinearLayout>
