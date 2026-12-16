@@ -71,6 +71,8 @@ class FirstRunActivity : AppCompatActivity() {
             }
         }
 
+        requestQueue = Volley.newRequestQueue(this@FirstRunActivity)
+
         val weatherUpdateModes = arrayOf(
             getString(R.string.upd_mode_only_gps) /*,
             getString(R.string.upd_mode_only_city) */
