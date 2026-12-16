@@ -9,7 +9,6 @@ import android.text.TextWatcher
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
-import android.widget.ArrayAdapter
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
@@ -19,11 +18,14 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
 import ru.untriedduck.weatherforecast.databinding.ActivitySettingsBinding
-import androidx.lifecycle.lifecycleScope
+import com.android.volley.Request
+import com.android.volley.RequestQueue
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import kotlinx.coroutines.launch
 import org.json.JSONArray
-import ru.untriedduck.weatherforecast.weather.HelperApiMethods
+import ru.untriedduck.weatherforecast.adapters.NoFilterAdapter
+import java.net.URLEncoder
 import kotlin.jvm.java
 
 class SettingsActivity : AppCompatActivity() {
@@ -31,7 +33,7 @@ class SettingsActivity : AppCompatActivity() {
     private val citiesLat = ArrayList<Double>()
     private val citiesLon = ArrayList<Double>()
 
-    private lateinit var searchAdapter: ArrayAdapter<String>
+    private lateinit var searchAdapter: NoFilterAdapter
     private lateinit var binding: ActivitySettingsBinding
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -110,7 +112,8 @@ class SettingsActivity : AppCompatActivity() {
             binding.cityNameTextfieldContainer.visibility = if (!shared.getBoolean("USE_GPS", false)) View.VISIBLE else View.GONE
         }
 
-        searchAdapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, citiesNames)
+        searchAdapter =
+            NoFilterAdapter(this, android.R.layout.simple_dropdown_item_1line, citiesNames)
         binding.cityNameTextfield.setAdapter(searchAdapter)
 
         binding.cityNameTextfield.addTextChangedListener(object : TextWatcher {
