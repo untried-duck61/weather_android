@@ -35,6 +35,8 @@ class SettingsActivity : AppCompatActivity() {
 
     private lateinit var searchAdapter: NoFilterAdapter
     private lateinit var binding: ActivitySettingsBinding
+
+    private lateinit var requestQueue: RequestQueue
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
@@ -94,6 +96,8 @@ class SettingsActivity : AppCompatActivity() {
         binding.btnChangeApiKey.setOnClickListener {
             showChangeApiKeyDialog(shared, editor)
         }
+
+        requestQueue = Volley.newRequestQueue(this@SettingsActivity)
 
         binding.switchWeatherUpdMode.isChecked = shared.getBoolean("USE_GPS", false)
 
