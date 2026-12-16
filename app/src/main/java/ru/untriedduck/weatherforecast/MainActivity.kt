@@ -159,7 +159,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun createNotificationChannel() {
-        val channelId = "updates_channel"
+        val channelId = "daily_forecast_channel"
 
         val name = getString(R.string.weather_notify_channel_title)
 
