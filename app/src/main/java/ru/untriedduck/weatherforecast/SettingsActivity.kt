@@ -131,8 +131,8 @@ class SettingsActivity : AppCompatActivity() {
 
             override fun afterTextChanged(s: Editable?) {
                 val query = s.toString().trim()
-                if (query.length >= 3) {
-                    fetchCities(query, shared)
+                if (query.length >= 3 && binding.cityNameTextfield.hasFocus()) {
+                    fetchCities(query, shared, requestQueue)
                 }
             }
         })
