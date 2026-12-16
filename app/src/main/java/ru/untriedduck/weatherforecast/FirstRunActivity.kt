@@ -10,15 +10,18 @@ import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import ru.untriedduck.weatherforecast.databinding.ActivityFirstRunBinding
-import androidx.core.content.edit
-import androidx.lifecycle.lifecycleScope
-import kotlinx.coroutines.launch
+import com.android.volley.Request
+import com.android.volley.RequestQueue
+import com.android.volley.toolbox.StringRequest
+import com.android.volley.toolbox.Volley
 import org.json.JSONArray
-import ru.untriedduck.weatherforecast.weather.HelperApiMethods
-import androidx.core.net.toUri
+import ru.untriedduck.weatherforecast.adapters.NoFilterAdapter
+import ru.untriedduck.weatherforecast.databinding.ActivityFirstRunBinding
+import java.net.URLEncoder
 
 @Suppress("DEPRECATION")
 class FirstRunActivity : AppCompatActivity() {
