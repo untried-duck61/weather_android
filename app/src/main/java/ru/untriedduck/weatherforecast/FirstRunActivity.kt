@@ -128,8 +128,10 @@ class FirstRunActivity : AppCompatActivity() {
         }
 
         binding.btnReadArticle.setOnClickListener {
-            val intent = Intent(Intent.ACTION_VIEW,
-                "https://github.com/untried-duck61/weather_android/blob/master/README.md".toUri())
+            val intent = Intent(
+                Intent.ACTION_VIEW,
+                "https://github.com/untried-duck61/weather_android/blob/master/README.md".toUri()
+            )
             startActivity(intent)
         }
     }
