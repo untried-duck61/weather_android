@@ -148,7 +148,14 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        lifecycleScope.launch { checkLocationAndLoadWeather(shared, editor) }
+        binding.viewPager.post {
+            lifecycleScope.launch {
+                checkLocationAndLoadWeather(
+                    shared,
+                    editor
+                )
+            }
+        }
     }
 
     private fun createNotificationChannel() {
