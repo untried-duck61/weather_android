@@ -122,6 +122,9 @@ class SettingsActivity : AppCompatActivity() {
             NoFilterAdapter(this, android.R.layout.simple_dropdown_item_1line, citiesNames)
         binding.cityNameTextfield.setAdapter(searchAdapter)
 
+        val savedCity = shared.getString("SELECTED_CITY_NAME", "")
+        binding.cityNameTextfield.setText(savedCity, false)
+
         binding.cityNameTextfield.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
