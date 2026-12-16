@@ -31,6 +31,8 @@ class FirstRunActivity : AppCompatActivity() {
 
     private lateinit var searchAdapter: NoFilterAdapter
     private lateinit var binding: ActivityFirstRunBinding
+
+    private lateinit var requestQueue: RequestQueue
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityFirstRunBinding.inflate(layoutInflater)
