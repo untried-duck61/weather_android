@@ -106,7 +106,7 @@ class MainActivity : AppCompatActivity() {
         createNotificationChannel()
 
         binding.viewPager.adapter = WeatherPagerAdapter(this)
-        binding.viewPager.offscreenPageLimit = 1
+        binding.viewPager.offscreenPageLimit = 2
 
         binding.bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
